@@ -6,7 +6,7 @@
 
 - **在线试玩（推荐，v3.46.5）**：<https://link-343.github.io/heartbeat-token/?v=3.46.5>
 - **本地游玩**：下载仓库根目录 `index.html`，双击用浏览器打开即可。
-- **Releases**：<https://github.com/link-343/heartbeat-token/releases/latest>（单文件版 / 全解锁试玩版 / 网页发布包）
+- **Releases**：<https://github.com/link-343/heartbeat-token/releases/latest>（单文件版 / 网页发布包）
 
 手机与电脑均可游玩：
 
