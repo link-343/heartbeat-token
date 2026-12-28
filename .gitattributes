@@ -1,0 +1,8 @@
+# v3.38.1：仓库内文本统一 LF（配合 core.autocrlf=false，修 delivery_gate 大小不符）
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.ico binary

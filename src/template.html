@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#17132e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Cache-Control" content="no-cache">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff6f96'/%3E%3Cpath d='M50 82C28 66 16 52 16 38c0-11 8-19 19-19 7 0 12 4 15 9 3-5 8-9 15-9 11 0 19 8 19 19 0 14-12 28-34 44z' fill='%23fff8ef'/%3E%3C/svg%3E">
+<title>心跳 Token ～AI 少女不想只做工具～</title>
+<meta name="description" content="《心跳 Token ～AI 少女不想只做工具～》是一款完全离线、零付费的非官方同人日系对话恋爱小游戏。你是白天上班、下班才回公寓的社畜，也是个重度 AI 使用者；Agent 公寓 4 楼一人一间：你住 404，四楼住着八位少女邻居——七位模型室友 Claude、DeepSeek、ChatGPT、千问、Kimi、豆包、Grok 各住 401–403 与 405–408，楼梯间旁的 409 是管理员 Gemini 的房间；加上你，九间房全部住满。四楼公共客厅和厨房大家共用。你是这层楼唯一的「用户」，而在她们眼里，你暂时还只是个每天有限额的「免费用户」。试用期一周（周一到周日）：工作日 17:30 下班、18:10 回到 4 楼，晚上只够敲一扇门；周六周日双休全天在家，可以串两扇门。每天三幕：先在四楼走廊下班偶遇（多数日子一位模型，第 1 日与第 6 日有多位同场），再在线上宿舍聊天群（4 楼住户群）里读完当天的话题、发一句话，最后用 Token 敲开一位模型的门单独拜访——按游戏内上下文 × 推理折算的 Token 账单付费，上下文越长、推理越深，账单越贵，她也越愿意把没说过的话说给你听。第 2–7 日每天还有一条随机 AI 圈事件。从「免费用户」一路走到最高档会员，收集 22 个结局；隐藏终章里，409 号室的 Gemini 一直在等你签到。">
+<style>/*__STYLE__*/</style>
+<style>/*__SKIN__*/</style>
+</head>
+<body>
+<div id="boot-loading" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#17132e;color:#fff8ef;font-family:system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;text-align:center">
+  <div style="font-size:clamp(26px,5vw,44px);font-weight:800;letter-spacing:1px">心跳 <span style="color:#ff8fb0">Token</span></div>
+  <div style="font-size:12px;padding:3px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#ffd9a8">v__VERSION__ · 正在加载</div>
+  <div style="font-size:14px;opacity:.78;line-height:1.7;max-width:30em">手机请横屏游玩；若长时间停留在此页，请刷新或清理浏览器缓存。</div>
+</div>
+<div id="portrait-hint" role="status"><span id="portrait-hint-text"></span><button id="portrait-hint-x" type="button" aria-label="关闭提示">×</button></div>
+<div id="app">
+
+  <!-- ============ 标题画面 ============ -->
+  <section id="screen-title" class="screen">
+    <div class="bg-layer" id="title-bg"></div>
+    <div class="petals" id="title-petals"></div>
+    <div class="title-topbar">
+      <div class="title-brand">Agent 公寓 · M.U.S.E · 非官方同人</div>
+      <div class="title-top-actions">
+        <button class="pill-btn" data-title="profile">角色档案</button>
+        <button class="pill-btn" data-title="appreciate">鉴赏 <b id="title-scene-count">0/32</b></button>
+        <button class="pill-btn notice-pill" data-title="notice">公告</button>
+        <button class="pill-btn" data-title="sign">每日签到<span id="title-sign-dot" class="dot hidden"></span></button>
+        <button class="pill-btn" data-title="settings">设置</button>
+        <button class="pill-btn hidden" id="btn-fullscreen" data-title="fullscreen" title="切换全屏（隐藏浏览器地址栏）" aria-label="切换全屏">⛶ 全屏</button>
+      </div>
+    </div>
+    <div class="title-main">
+      <div class="title-copy">
+        <div class="title-kicker"><span>8 GIRLS × 1 USER</span></div>
+        <h1 class="logo"><span class="logo-cn">心跳</span><span class="logo-en">Token</span><span class="logo-heart">♡</span></h1>
+        <div class="logo-jp">トークンより、恋がしたい！</div>
+        <div class="logo-sub">～ 八位少女邻居，一位用户，同住四楼 ～</div>
+        <nav class="title-menu">
+          <button class="menu-btn primary" id="btn-continue" data-title="continue"><span class="menu-jp">つづきから</span><span class="menu-cn">继续游戏</span></button>
+          <button class="menu-btn" data-title="new"><span class="menu-jp">はじめから</span><span class="menu-cn">开始新游戏</span></button>
+          <button class="menu-btn" data-title="load"><span class="menu-jp">ロード</span><span class="menu-cn">读取存档</span></button>
+          <button class="menu-btn" data-title="gallery"><span class="menu-jp">エンディング</span><span class="menu-cn">结局图鉴 <b id="title-gallery-count">0/22</b></span></button>
+        </nav>
+      </div>
+      <aside class="title-side">
+        <p class="title-lead">下班回到 404，隔壁住着八位少女邻居。<br>七位模型室友，和 409 的管理员 Gemini。<br>你是这层楼唯一的「用户」——在她们眼里，你还只是个每天有限额的「免费用户」。</p>
+        <div class="title-meta">
+          <span id="title-total-endings">全 22 结局</span><span>8 位少女邻居 · 7 位可攻略</span><span>七个日夜 · 试用期</span><span>走廊偶遇 · 宿舍群聊 · 敲门拜访</span><span>她们各有脾气，也各有软肋</span><span>0 付费 · 完全离线</span>
+        </div>
+        <button class="hidden-banner hidden" id="btn-hidden">
+          <span class="hidden-banner-tag">SECRET UNLOCKED</span>
+          <span class="hidden-banner-title">终章 · 第 0 号常驻进程</span>
+          <span class="hidden-banner-sub">七条世界线已经连上。这一次，换你去 409 找那只猫。</span>
+        </button>
+      </aside>
+      <div class="gemini-silhouette" id="title-gemini" aria-hidden="true">
+        <div class="gs-art"></div>
+        <span class="gs-tag">409 · GEMINI</span>
+      </div>
+      <div class="title-heroes" id="title-heroes"></div>
+    </div>
+    <div class="title-footer">
+      <span>© 2026 CAIKE1337 · 心跳 Token <b class="title-ver">v__VERSION__</b></span>
+      <span class="title-tip">非官方同人 · 免费非商业 · 无广告 · 素材署名与下架声明见「公告」 · 零付费</span>
+      <div class="footer-actions">
+        <button class="pill-btn" data-title="help">玩法</button>
+        <button class="pill-btn audio-wait" id="title-sound" data-title="sound" title="浏览器可能暂停自动播放：点击任意处、按任意键或点此按钮即可播放音乐">♪ 点击播放 BGM</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 游戏画面 ============ -->
+  <section id="screen-game" class="screen hidden">
+    <div class="bg-layer" id="game-bg"></div>
+    <div class="bg-shade"></div>
+    <div class="petals" id="game-petals"></div>
+    <div class="cast-layer" id="cast-layer"></div>
+
+    <header class="hud no-advance" id="hud">
+      <div class="hud-left">
+        <div class="day-badge"><span class="day-en" id="hud-day-en">DAY 1</span><span class="day-cn" id="hud-day-cn">周一 · 第 1 日</span></div>
+        <div class="chapter-mini">
+          <div class="chapter-mini-title" id="hud-chapter">序章</div>
+          <div class="chapter-mini-jp" id="hud-chapter-jp">プロローグ</div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-game-only token-pill" id="token-pill" title="Token 总账单（点击查看）" role="button" tabindex="0"><span class="token-icon">T</span><span id="hud-tokens">80</span></div>
+        <div class="hud-game-only hearts" id="hud-hearts"></div>
+        <div class="hud-actions">
+          <button class="hud-btn hud-game-only" data-hud="sign" title="每日签到" aria-label="每日签到">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg><span>签到</span><i class="dot hidden" id="hud-sign-dot"></i>
+          </button>
+          <button class="hud-btn hud-game-only" data-hud="shop" title="Agent 补给站" aria-label="Agent 补给站">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>补给</span>
+          </button>
+          <button class="hud-btn hud-optional" data-hud="profile" title="角色档案" aria-label="角色档案">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 18c.8-2.2 2.5-3.3 4.5-3.3s3.7 1.1 4.5 3.3"/></svg><span>档案</span>
+          </button>
+          <button class="hud-btn hud-optional" data-hud="log" title="对话回顾" aria-label="对话回顾">
+            <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>回顾</span>
+          </button>
+          <button class="hud-btn hud-optional" data-hud="save" title="存档" aria-label="存档">
+            <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5V4z"/><path d="M8 4v5h7V4M8 20v-7h8v7"/></svg><span>存档</span>
+          </button>
+          <button class="hud-btn hud-optional" data-hud="settings" title="设置" aria-label="设置">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9c.6.5 1.3.9 2 1.2l.4 2.6h4l.4-2.6c.7-.3 1.4-.7 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg><span>设置</span>
+          </button>
+          <button class="hud-btn hud-menu-btn" data-hud="menu" title="菜单" aria-label="菜单">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="dialogue-wrap" id="dialogue-wrap">
+      <div class="dialogue-box" id="dialogue-box" role="button" tabindex="0" aria-label="点击继续">
+        <div class="nameplate" id="nameplate"><span class="np-name" id="np-name"></span><span class="np-jp" id="np-jp"></span><span class="np-mood hidden" id="np-mood"></span></div>
+        <div class="dialogue-text" id="dialogue-text"></div>
+        <div class="dialogue-controls no-advance">
+          <button class="d-btn" id="btn-log" title="对话回顾 (L)">回顾</button>
+          <button class="d-btn" id="btn-auto" title="自动播放 (A)">AUTO</button>
+          <button class="d-btn" id="btn-skip" title="快进 (S)">SKIP</button>
+          <button class="d-btn" id="btn-save" title="存档">存档</button>
+          <button class="d-btn" id="btn-load" title="读档">读档</button>
+          <button class="d-btn" id="btn-settings" title="设置">设置</button>
+        </div>
+        <div class="advance-indicator" id="advance-indicator">♥</div>
+      </div>
+    </div>
+
+    <div class="choices-layer hidden no-advance" id="choices-layer"></div>
+    <div class="chapter-overlay hidden no-advance" id="chapter-overlay"></div>
+    <div class="hub-overlay hidden no-advance" id="hub-overlay"></div>
+    <div class="hallway-overlay hidden no-advance" id="hallway-overlay"></div>
+    <div class="groupchat-overlay hidden no-advance" id="groupchat-overlay"></div>
+    <div class="corridor-overlay hidden no-advance" id="corridor-overlay"></div>
+    <div class="room-overlay hidden no-advance" id="room-overlay"></div>
+  </section>
+
+  <!-- ============ 结局画面 ============ -->
+  <section id="screen-ending" class="screen hidden">
+    <div class="bg-layer" id="ending-bg"></div>
+    <div class="petals" id="ending-petals"></div>
+    <div class="ending-shade"></div>
+    <div class="ending-cast" id="ending-cast"></div>
+    <div class="ending-panel">
+      <div class="ending-kicker" id="ending-kicker">TRUE END</div>
+      <div class="ending-jp" id="ending-jp"></div>
+      <h2 class="ending-title" id="ending-title"></h2>
+      <blockquote class="ending-quote" id="ending-quote"></blockquote>
+      <p class="ending-desc" id="ending-desc"></p>
+      <p class="ending-epilogue" id="ending-epilogue"></p>
+      <div class="ending-sub hidden" id="ending-sub"></div>
+      <div class="ending-stats" id="ending-stats"></div>
+      <div class="ending-credits hidden" id="ending-credits"></div>
+      <div class="ending-actions">
+        <button class="btn-primary" id="ending-replay">再玩一次</button>
+        <button class="btn-ghost" id="ending-gallery">结局图鉴</button>
+        <button class="btn-ghost" id="ending-profile">角色档案</button>
+        <button class="btn-ghost" id="ending-title-btn">回到标题</button>
+      </div>
+    </div>
+    <div class="ending-thanks" id="ending-thanks">Thank you for playing.</div>
+  </section>
+
+  <div id="modal-layer" class="modal-layer hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal" id="modal-content" role="dialog" aria-modal="true"></div>
+  </div>
+  <div id="toast-layer" aria-live="polite"></div>
+</div>
+
+<!-- ============ 手机竖屏旋屏提示（v3.32：手机只支持横屏，电脑 / 平板不显示） ============ -->
+<div id="rotate-guard" role="alert" aria-hidden="true">
+  <div class="rg-card">
+    <div class="rg-phone" aria-hidden="true"><i></i></div>
+    <div class="rg-title">请切换手机方向后再开始游戏</div>
+    <div class="rg-sub">把手机横过来（横屏）就能开始 · 电脑与平板无需切换</div>
+    <button class="rg-btn" id="rg-continue" type="button">继续竖屏游玩</button>
+    <div class="rg-sub rg-sub2">微信 / QQ 内置浏览器不支持自动横屏时会自动进入竖屏模式；也可以直接点上面的按钮用竖屏玩。</div>
+  </div>
+</div>
+
+<script>/*__ART__*/</script>
+<script>/*__SCENES__*/</script>
+<script>/*__BGM__*/</script>
+<script>/*__ROOMS__*/</script>
+<script>/*__FLOORPLAN__*/</script>
+<script>/*__TOKENOMICS__*/</script>
+<script>/*__GROUPCHAT__*/</script>
+<script>/*__HALLWAY__*/</script>
+<script>/*__EVENTS__*/</script>
+<script>/*__SCHEDULE__*/</script>
+<script>/*__MAIN__*/</script>
+<script>/*__MUSIC__*/</script>
+<script>/*__SPRITES__*/</script>
+<script>/*__BACKGROUNDS__*/</script>
+<script>/*__PROFILES__*/</script>
+<script>/*__STORY__*/</script>
+<script>/*__GAME__*/</script>
+</body>
+</html>

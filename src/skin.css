@@ -1,0 +1,175 @@
+/* ============================================================
+   v3.23 – v3.26 · 美术皮肤（在 style.css 之后加载）
+   范围：场景层（光栅底图 + SVG 氛围层）、四楼走廊（v3.26 起为正常透视镜头 + 门牌条）、
+        走廊偶遇（第①幕）、标题 / 结局 / 对话场景的可读性遮罩、面板通透度。
+   纪律：只覆盖与美术相关的属性；类名钩子保持不变（房间 / 门仍是 .door[data-room]）。
+   ============================================================ */
+
+/* ---------- 1. 场景：光栅底图 + SVG 氛围层 ---------- */
+.scene { position: absolute; inset: 0; overflow: hidden; background: #1a1228; }
+.scene-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 50% 50%;
+  -webkit-user-drag: none; user-select: none;
+}
+.scene-fallback { position: absolute; inset: 0; background: linear-gradient(180deg, #2b1f4a, #6b3a6a 55%, #f08a7a); }
+.scene-ov { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* 只动 transform / opacity，走合成层 */
+.sc-ray { animation: scRay 9s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.sc-mote { opacity: var(--o, .4); animation: scFloat 11s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.sc-star { opacity: var(--o, .6); animation: scTwinkle 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.sc-bokeh { animation: scDrift 16s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.sc-petal { animation: scPetal var(--dur, 18s) linear infinite; animation-delay: var(--d, 0s); }
+@keyframes scRay { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes scFloat {
+  0%, 100% { transform: translate(0, 0); opacity: calc(var(--o, .4) * .3); }
+  50% { transform: translate(var(--dx, 10px), var(--dy, -30px)); opacity: var(--o, .4); }
+}
+@keyframes scTwinkle { 0%, 100% { opacity: calc(var(--o, .6) * .25); } 50% { opacity: var(--o, .6); } }
+@keyframes scDrift {
+  0%, 100% { transform: translate(0, 0); opacity: .5; }
+  50% { transform: translate(var(--dx, 20px), var(--dy, -14px)); opacity: 1; }
+}
+@keyframes scPetal {
+  0% { transform: translate(var(--x, 0px), -60px) rotate(0deg); opacity: 0; }
+  8% { opacity: .85; }
+  92% { opacity: .85; }
+  100% { transform: translate(calc(var(--x, 0px) + 170px), 960px) rotate(420deg); opacity: 0; }
+}
+
+/* 可读性遮罩：标题 / 结局文字在左，对话场景底部压一层 */
+#title-bg .scene::after, #ending-bg .scene::after, #game-bg .scene::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+#title-bg .scene::after { background: linear-gradient(90deg, rgba(18, 10, 34, .8) 0%, rgba(18, 10, 34, .5) 32%, rgba(18, 10, 34, 0) 60%); }
+#ending-bg .scene::after { background: linear-gradient(90deg, rgba(18, 10, 34, .74) 0%, rgba(18, 10, 34, .42) 40%, rgba(18, 10, 34, 0) 72%); }
+#game-bg .scene::after { background: linear-gradient(180deg, rgba(16, 10, 30, 0) 52%, rgba(16, 10, 30, .36) 100%); }
+
+/* ---------- 2. 四楼走廊（v3.26 · 正常透视镜头 + 门牌条） ---------- */
+.corridor-stage { background: #f3e9da; }
+.plan-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.plan-svg text { font-family: var(--sans); }
+
+/* 场景里的门：.plan-open = 门洞暖光 + 地面光斑；.plan-closed = 门扇向房间里收起；灯箱在选中 / 悬停时发光 */
+.plan-door { cursor: pointer; }
+.plan-hit { fill: transparent; cursor: pointer; }
+.plan-door .plan-open, .plan-door .plan-closed, .plan-door .plan-sign-glow { pointer-events: none; }
+.plan-door .plan-open { opacity: 0; transition: opacity .5s ease .08s; }
+.plan-door.open .plan-open { opacity: 1; }
+.plan-door .plan-closed { transform-box: fill-box; transition: transform .55s cubic-bezier(.3, .7, .3, 1), opacity .3s ease .18s, filter .2s; }
+.plan-door.side-left .plan-closed { transform-origin: 100% 50%; }
+.plan-door.side-right .plan-closed { transform-origin: 0% 50%; }
+.plan-door.open .plan-closed { transform: scaleX(.1); opacity: 0; }
+.plan-door .plan-sign-glow { opacity: 0; transition: opacity .3s ease; }
+.plan-door:hover .plan-sign-glow, .plan-door.hover .plan-sign-glow { opacity: .6; }
+.plan-door.open .plan-sign-glow { opacity: 1; }
+.plan-door:hover .plan-closed, .plan-door.hover .plan-closed { filter: brightness(1.07); }
+
+/* 「你在这里」：镜头就站在 404 门口 */
+.map-here {
+  position: absolute; left: 1.6%; top: 2.4%; z-index: 3; display: inline-flex; align-items: center; gap: .35em;
+  white-space: nowrap; font-family: var(--display); font-weight: 800; line-height: 1.5;
+  font-size: max(10px, .85cqw); color: #fff; background: var(--c, #b53b67);
+  padding: .12em .7em; border-radius: 999px; box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+}
+.map-here i { width: .55em; height: .55em; border-radius: 50%; background: #fff; animation: heartBeat 1.6s ease-in-out infinite; }
+
+/* 门牌条：宽屏压在场景底部（半透明渐变托底），窄屏落到场景下方 */
+.corridor-doors { background: linear-gradient(180deg, rgba(24, 14, 34, 0) 0%, rgba(24, 14, 34, .5) 42%, rgba(18, 10, 28, .88) 100%); }
+.door { background: rgba(255, 251, 245, .94); box-shadow: 0 6px 14px rgba(20, 10, 26, .28); }
+.door:hover, .door:focus-visible, .door.hover { border-color: var(--c); box-shadow: 0 0 0 2px var(--c), 0 10px 20px rgba(20, 10, 26, .34); }
+.door.selected { border-color: var(--c); background: #fff; box-shadow: 0 0 0 2.5px var(--c), 0 0 22px var(--soft), 0 12px 24px rgba(20, 10, 26, .4); }
+.map-face { background: var(--soft); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
+.door:hover .map-face, .door:focus-visible .map-face, .door.selected .map-face { transform: scale(1.07); }
+.door.locked .map-face { filter: saturate(.4) brightness(.94); }
+.door-name { color: var(--dc); }
+.door-sub { color: rgba(80, 50, 60, .66); }
+.door-price { color: var(--dc); background: #fff; box-shadow: 0 2px 5px rgba(60, 30, 40, .12); }
+.door-price.poor { color: #c0392b; border-color: #c0392b; }
+.door-logo { background: radial-gradient(circle at 32% 28%, #fff 0%, var(--soft) 78%); box-shadow: inset 0 0 0 1.5px var(--c); }
+.door-ev { background: #fff0d8; color: #8a3a1e; border: 1px solid rgba(231, 181, 108, .7); box-shadow: 0 2px 5px rgba(0, 0, 0, .18); }
+.door-visited, .door-locked { color: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .2); }
+.door-visited { background: rgba(214, 68, 116, .95); }
+.door-locked { background: rgba(66, 54, 78, .9); }
+.door-tip { color: #3a2230; background: #fff7ec; box-shadow: 0 6px 14px rgba(0, 0, 0, .28); }
+.door-knock { color: #fff; text-shadow: 0 3px 0 var(--c), 0 6px 14px rgba(0, 0, 0, .45); }
+@container (max-width: 860px) {
+  .corridor-doors { background: none; }
+  .door { box-shadow: 0 3px 8px rgba(20, 10, 26, .22); }
+  .door.selected { box-shadow: 0 0 0 2.5px var(--c), 0 0 16px var(--soft); }
+}
+
+/* ---------- 3. 走廊偶遇（第①幕）：一点透视走廊 + 门牌条 ---------- */
+.hall-shade { background: linear-gradient(180deg, rgba(18, 10, 30, .7) 0%, rgba(18, 10, 30, .14) 22%, rgba(18, 10, 30, 0) 44%, rgba(16, 9, 26, .34) 72%, rgba(12, 7, 20, .8) 100%); }
+.hall-sprite { right: clamp(6%, 21vw, 27%); height: min(70vh, 700px); }
+/* v3.27：住右墙的角色立绘站左侧（避开左上标题卡），她自己的房门与灯箱不被挡 */
+.hall-sprite.side-left { right: auto; left: clamp(24%, 31vw, 40%); }
+.hall-door { background: rgba(24, 14, 32, .58); }
+
+/* ---------- 4. 面板通透度：让画出来的房间透一点出来 ---------- */
+.gc-shell { background: rgba(255, 250, 244, .94); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); }
+.dialogue-box {
+  background: linear-gradient(180deg, rgba(255, 252, 247, .94), rgba(255, 246, 236, .91));
+  backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow: 0 24px 60px rgba(16, 10, 30, .42), inset 0 1px 0 #fff;
+}
+.hall-dlg {
+  background: linear-gradient(180deg, rgba(255, 252, 247, .94), rgba(255, 246, 236, .91));
+  backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+
+/* ---------- 4b. ADV 文本框 / 选项（v3.25 · 按 Ren'Py gui.rpy 与 WebGAL textbox 规范） ---------- */
+@media (min-width: 900px) and (min-height: 620px) {
+  .dialogue-box { width: min(1240px, 100%); min-height: 204px; padding: 40px 40px 48px 42px; }
+  .dialogue-text { min-height: 100px; font-size: clamp(18px, 1.6vw, 23px); }
+}
+/* 选项：半透明 + 细描边，hover 上浮并扫一道高光 */
+.choice-btn { background: linear-gradient(180deg, rgba(255, 252, 246, .9), rgba(255, 246, 235, .84)); border-color: rgba(255, 255, 255, .7); }
+.choice-btn::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .62) 50%, transparent 70%);
+  transform: translateX(-130%); transition: transform .7s ease;
+}
+.choice-btn:hover::after, .choice-btn:focus-visible::after { transform: translateX(130%); }
+
+/* ---------- 5. 移动端 / 横屏矮屏 ---------- */
+@media (max-width: 700px) {
+  .dialogue-controls { right: 8px; left: 8px; justify-content: flex-end; flex-wrap: wrap; gap: 3px; }
+  .d-btn { font-size: 9px; padding: 4px 6px; }
+  .hall-sprite { right: 3%; height: min(62vh, 560px); }
+  /* 竖屏走廊只露出中间一段，两侧门在画外：立绘保持居中，不换边 */
+  .hall-sprite.side-left { left: 0; right: 0; justify-content: center; }
+}
+@media (max-width: 350px) {
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  /* 横屏矮屏：选项弹窗靠左、立绘靠右成两栏（style.css 同步收窄标题卡、选项靠左）；
+     门牌条缩成小门牌挪到场景顶部（.hall-door 标签下方），不再被选项弹窗盖住 */
+  /* 右上角的 Token / 幕数胶囊紧跟标题卡，不再压在立绘的表情符号上 */
+  .hall-top { justify-content: flex-start; }
+  .hall-top-right { margin-left: 8px; padding-top: 0; }
+  /* 立绘容器在 ≤700px 规则里被拉成全宽（left:0），这里收回到右侧；高度不超过「场景高 + 68px」，不顶出屏幕 */
+  .hall-sprite { left: auto; right: clamp(6px, 4vw, 40px); justify-content: flex-end; height: min(74vh, 380px, calc(100% + 68px)); }
+  .hall-sprite.side-left { right: auto; left: clamp(44%, 47vw, 50%); justify-content: flex-start; }
+}
+@media (max-height: 400px) and (orientation: landscape) {
+  /* ≤400px 高的横屏（375 / 390 / 320）：场景只剩一百多像素，门口标签让位给立绘
+     （「谁在门口」由左上标题卡的话题行与立绘本身表达）。左下角那排小门牌已按用户要求整体移除（v3.27）。 */
+  .hall-door { display: none; }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  /* 320 高的横屏里选项弹窗会顶到标题卡：提问句收成一行（375 及以上保留两行） */
+  .hall-choice .gc-choice-q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-ray, .sc-mote, .sc-star, .sc-bokeh, .sc-petal, .map-here i, .sprite-art.shot-bust { animation: none !important; }
+  .plan-door .plan-open, .plan-door .plan-closed, .plan-door .plan-sign-glow { transition: none !important; }
+  .choice-btn::after { transition: none; }
+}
+
+/* v3.37：窄横屏（667 / 600 宽）统一由 style.css 的横屏紧凑档接管字号——覆盖 4b 的 9px 快捷键 */
+@media (max-width: 700px) and (max-height: 520px) and (orientation: landscape) {
+  .dialogue-controls .d-btn { font-size: 11.5px; padding: 4px 9px; min-height: 34px; }
+}

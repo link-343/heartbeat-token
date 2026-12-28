@@ -1,0 +1,91 @@
+{
+  "canvas": [
+    1000,
+    1460
+  ],
+  "quality": 0.86,
+  "retrieved": "2026-12-20",
+  "modifications": "缩放至 1000×1460 画布、去白底为透明通道、边缘去白、转为 WebP（有损 86%）",
+  "assets": [
+    {
+      "id": "claude",
+      "title": "Claude 初始设计正常比例立绘",
+      "creator": "ZipZipPipe",
+      "license": "作者开放分享与再创作声明（author_sharing_statement）",
+      "licenseUrl": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+      "sourceUrl": "https://www.pixiv.net/artworks/148186519",
+      "atlasPath": "assets/zipzippipe/claude/normal-zipzippipe-pixiv-148186519-p02.jpg",
+      "atlasRepo": "https://github.com/HABAI182/ai-girls-atlas"
+    },
+    {
+      "id": "deepseek",
+      "title": "DeepSeek 鲸鱼娘女仆装立绘",
+      "creator": "上善无形（角色原型）、ZipZipPipe（女仆二次设计）",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans",
+      "sourceUrl": "https://www.pixiv.net/artworks/148186519",
+      "atlasPath": "assets/zipzippipe/deepseek/normal-zipzippipe-pixiv-148186519-p00.jpg",
+      "atlasRepo": "https://github.com/HABAI182/ai-girls-atlas"
+    },
+    {
+      "id": "chatgpt",
+      "title": "ChatGPT 白龙娘初始设计正常比例立绘",
+      "creator": "ZipZipPipe",
+      "license": "作者开放分享与再创作声明（author_sharing_statement）",
+      "licenseUrl": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+      "sourceUrl": "https://www.pixiv.net/artworks/148186519",
+      "atlasPath": "assets/zipzippipe/gpt/normal-zipzippipe-pixiv-148186519-p03.jpg",
+      "atlasRepo": "https://github.com/HABAI182/ai-girls-atlas"
+    },
+    {
+      "id": "gemini",
+      "title": "Gemini 猫娘初始设计正常比例立绘",
+      "creator": "ZipZipPipe",
+      "license": "作者开放分享与再创作声明（author_sharing_statement）",
+      "licenseUrl": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+      "sourceUrl": "https://www.pixiv.net/artworks/148186519",
+      "atlasPath": "assets/zipzippipe/gemini/normal-zipzippipe-pixiv-148186519-p04.jpg",
+      "atlasRepo": "https://github.com/HABAI182/ai-girls-atlas"
+    },
+    {
+      "id": "grok",
+      "title": "Grok 吸血鬼大小姐初始设计正常比例立绘",
+      "creator": "ZipZipPipe",
+      "license": "作者开放分享与再创作声明（author_sharing_statement）",
+      "licenseUrl": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+      "sourceUrl": "https://www.pixiv.net/artworks/148186519",
+      "atlasPath": "assets/zipzippipe/grok/normal-zipzippipe-pixiv-148186519-p07.jpg",
+      "atlasRepo": "https://github.com/HABAI182/ai-girls-atlas"
+    },
+    {
+      "id": "qwen",
+      "title": "千问 初始设计正常比例立绘",
+      "creator": "ZipZipPipe",
+      "license": "作者开放分享与再创作声明（author_sharing_statement）",
+      "licenseUrl": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+      "sourceUrl": "https://www.pixiv.net/artworks/148186519",
+      "atlasPath": "assets/zipzippipe/qwen/normal-zipzippipe-pixiv-148186519-p12.jpg",
+      "atlasRepo": "https://github.com/HABAI182/ai-girls-atlas"
+    },
+    {
+      "id": "kimi",
+      "title": "Kimi 初始设计正常比例立绘",
+      "creator": "ZipZipPipe",
+      "license": "作者开放分享与再创作声明（author_sharing_statement）",
+      "licenseUrl": "https://www.bilibili.com/video/BV1bARXBYEZz/",
+      "sourceUrl": "https://www.pixiv.net/artworks/148186519",
+      "atlasPath": "assets/zipzippipe/kimi/normal-zipzippipe-pixiv-148186519-p05.jpg",
+      "atlasRepo": "https://github.com/HABAI182/ai-girls-atlas"
+    },
+    {
+      "id": "doubao",
+      "title": "豆包 红围巾生活搭子立绘（AI 生成）",
+      "creator": "sus66618 / ai-girls-gallery（AI 生成与整理；角色原型：豆包官方头像 + 社区红围巾二创）",
+      "license": "整理者开放使用声明（可免费复制、修改、二次创作、商用与再分发）",
+      "licenseUrl": "https://github.com/sus66618/ai-girls-gallery/blob/main/USAGE.md",
+      "sourceUrl": "https://github.com/sus66618/ai-girls-gallery",
+      "atlasPath": "%E7%AB%8B%E7%BB%98/%E8%B1%86%E5%8C%85%EF%BC%88Seed%EF%BC%89/file_00000000bc5882098522def9461d9b7c.png",
+      "atlasRepo": "https://github.com/HABAI182/ai-girls-atlas"
+    }
+  ]
+}

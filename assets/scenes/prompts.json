@@ -1,0 +1,98 @@
+{
+  "note": "v3.23 / v3.24 场景底图的出图记录：风格锚点 + 每张图的完整提示词。实际出图用 ImageGen（16:9），后处理见 tools/prep-scenes.py。v3.24：走廊总览改为 4 楼平面图（floorplan.js，SVG），原 corridor 空墙底图作废；hallway 换成合租公寓走廊（无地毯、尽头是 409 的门）；building 是公寓外观参考图 docs/art/building-ref.jpg 的缩略图，用在平面图图签里。",
+  "aspect_ratio": "16:9",
+  "style_anchor": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. 35mm equivalent perspective, soft light from the upper left, warm light with cool purple shadows, gentle bloom, low contrast, no black outlines. Empty scene, no people, no characters, no text, no letters, no numbers, no logo, no watermark, no UI.",
+  "scenes": [
+    {
+      "id": "apartment",
+      "raw": "客厅黄昏.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration. A cozy shared apartment living room on the 4th floor at dusk: a long fabric sofa with cushions, a low wooden coffee table with two mugs, a floor lamp glowing warm, a bookshelf, a large window showing a purple-pink sunset city skyline with glowing windows. Eye-level camera, 35mm equivalent, horizon at mid height. Soft light from upper left, warm light with cool purple shadows, gentle bloom, low contrast, no black outlines. Bottom 25 percent of the frame is clean floor with few details. Empty room, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "apartment_night",
+      "raw": "living-night.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy mood. A cozy shared apartment living room at night during a power outage: moonlight through the large window, the city outside dark with only a few lights, one small emergency lantern glowing warm on the low wooden coffee table, a long fabric sofa with cushions in deep shadow, a bookshelf, deep blue and purple ambience with a single warm accent. Eye-level camera, 35mm equivalent, horizon at mid height, gentle bloom, low contrast, no black outlines. Bottom quarter is clean floor. Empty room, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "title",
+      "raw": "title-night.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. Night sky above a city seen from a high floor: a huge luminous full moon on the right side of the frame, purple and pink gradient sky with stars and soft clouds, a distant city skyline along the bottom with tiny warm glowing windows, sakura petals drifting in the air, soft bokeh. The left third of the frame is calm dark sky with few details. Gentle bloom, low contrast, no black outlines. Empty scene, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "street",
+      "raw": "street-evening.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A quiet residential street in a Japanese city at dusk after work: street lamps just lit, utility poles with wires, a small convenience store glowing warm in the distance, purple-pink sky with a few clouds, soft light reflections on the asphalt, cherry trees along the sidewalk. Eye-level camera, 35mm equivalent, horizon at mid height, soft light from the upper left, warm light with cool purple shadows, gentle bloom, low contrast, no black outlines. Bottom quarter is clean pavement. Empty scene, no people, no characters, no text, no letters, no signs with writing, no logo, no watermark, no UI."
+    },
+    {
+      "id": "rooftop",
+      "raw": "rooftop-night.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. The rooftop of an apartment building at night: a metal railing, a water tank, a few potted plants, a string of warm fairy lights, a wide panorama of the city skyline with glowing windows, deep blue-purple sky with stars and a thin crescent moon, soft haze over the city. Eye-level camera, 35mm equivalent, horizon at mid height, soft light from the upper left, gentle bloom, low contrast, no black outlines. Empty scene, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "library",
+      "raw": "library-moon.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A grand moonlit library hall at night: tall wooden bookshelves reaching the ceiling, a rolling ladder, a big arched window with a bright moon and night sky, moonlight beams falling across the floor, a small reading desk with a warm lamp and an open book, dust motes floating in the light. Eye-level camera, 35mm equivalent, cool blue moonlight with warm lamp accents, gentle bloom, low contrast, no black outlines. Bottom quarter is clean floor. Empty scene, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "studio",
+      "raw": "studio-radio.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A late-night radio broadcast studio: a mixing console with many sliders and glowing buttons, a studio microphone on a boom arm, a glowing red on-air lamp, acoustic foam panels on the walls, headphones resting on the desk, a large window showing the night city with bokeh lights, a cup of tea. Eye-level camera, 35mm equivalent, warm lamp light with cool purple shadows, gentle bloom, low contrast, no black outlines. Empty scene, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "server",
+      "raw": "server-409.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy mood. A small cozy server room at night: two rows of server racks with blinking cyan and violet LED lights, neatly bundled cables, soft haze, a small cushion and a tiny potted plant on the floor, a faint purple glow coming from a half-open door in the background. Eye-level camera, 35mm equivalent, cool violet and cyan lighting with a few warm accents, gentle bloom, low contrast, no black outlines. Empty scene, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "sakura",
+      "raw": "sakura-avenue.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A cherry blossom avenue in full bloom at golden hour: sakura trees arching over a quiet road, petals drifting in the air and scattered on the ground, soft pink light, a wooden bench, distant city buildings in haze. Eye-level camera, 35mm equivalent, horizon at mid height, soft light from the upper left, gentle bloom, low contrast, no black outlines. Empty scene, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "hallway",
+      "void": "v3.27 按用户要求作废（门与设定不符）：第①幕走廊偶遇改用手写 SVG 透视走廊 src/floorplan.js，assets/scenes/hallway.webp 已删除",
+      "raw": "hallway-sharehouse.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. One-point perspective view down a narrow Japanese share-house apartment corridor at dusk, seen at eye level: light wooden floorboards with no carpet at all, cream-colored walls with a thin wooden baseboard, a flat white ceiling with simple round ceiling lamps, plain wooden doors with small blank number plates on both sides of the corridor, each door slightly different with a different colored doormat in front of it, a small cork notice board with pinned papers on the left wall, a low wooden shoe rack and a potted plant near the camera, at the far end of the corridor a single dark violet door with a faint blue-purple glow leaking from the gap under it. Warm dusk light coming from behind the camera, soft haze and dust motes, 35mm equivalent, horizon at mid height, warm light with cool purple shadows, gentle bloom, low contrast, no black outlines. Empty scene, no people, no characters, no text, no letters, no numbers, no logo, no watermark, no UI."
+    },
+    {
+      "id": "building",
+      "raw": "docs/art/building-ref.jpg",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. The exterior of a small four-storey Japanese share-house apartment building at dusk, seen from across a quiet residential street at eye level: cream stucco walls, dark brown wooden window frames and slatted wooden balcony panels, a flat rooftop with a metal railing, a water tank and a string of warm fairy lights, an external steel staircase on the left side leading up to the top floor, a small entrance with a row of mailboxes and a notice board, a bicycle and potted plants by the door, warm light glowing in the windows of the top floor, a faint violet glow from one window at the far end of the top floor, a cherry tree at the corner, utility poles and wires. Purple-pink dusk sky with soft clouds, 35mm equivalent perspective, soft light from the upper left, warm light with cool purple shadows, gentle bloom, low contrast, no black outlines. Empty scene, no people, no characters, no text, no letters, no numbers, no logo, no watermark, no UI."
+    },
+    {
+      "id": "room_claude",
+      "raw": "room-claude.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A tidy warm study room at sunset: a wooden desk by the window with a sunflower in a vase, a tall bookshelf full of annotated books, a sheet of manuscript paper with handwritten lines and a fountain pen on the desk, a cup of black tea, a small framed picture on the wall, orange sunset light pouring through the window. Eye-level camera, 35mm equivalent, horizon at mid height, soft light from the upper left, warm light with cool purple shadows, gentle bloom, low contrast, no black outlines. Bottom quarter is clean wooden floor. Empty room, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "room_deepseek",
+      "raw": "room-deepseek.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A lazy cozy bedroom on a rainy evening: a big bean bag sofa with a whale plush pillow, three paper sacks of rice stacked in the corner, a low table with a big bowl of steaming white rice and a rice cooker, a window with rain drops and blue evening light, a small lamp. Eye-level camera, 35mm equivalent, horizon at mid height, soft blue tones with warm lamp accents, gentle bloom, low contrast, no black outlines. Bottom quarter is clean floor. Empty room, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "room_chatgpt",
+      "raw": "room-chatgpt.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A cozy home radio studio bedroom at night: a desk with a microphone and a small mixer, a glowing on-air lamp, a wall covered with pinned handwritten letters and postcards, a dragon-shaped plush pillow on a small sofa, a window with city lights, warm lamp light with soft purple shadows. Eye-level camera, 35mm equivalent, horizon at mid height, gentle bloom, low contrast, no black outlines. Bottom quarter is clean floor. Empty room, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "room_qwen",
+      "raw": "room-qwen.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. An elegant Chinese-inspired study at dusk: a three-panel folding screen painted with a misty mountain landscape, a wooden desk with an abacus, a purple clay teapot and small teacups, a thick ledger book, a red paper lantern hanging from the ceiling, gold accents, warm lantern light. Eye-level camera, 35mm equivalent, horizon at mid height, warm light with cool purple shadows, gentle bloom, low contrast, no black outlines. Bottom quarter is clean floor. Empty room, no people, no characters, no text, no letters, no characters writing, no logo, no watermark, no UI."
+    },
+    {
+      "id": "room_kimi",
+      "raw": "room-kimi.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A small quiet archive room at night: a wall of wooden index card drawers, a record player on a low shelf, a flute case on the windowsill, a tall window with moonlight and a crescent moon, a floor cushion, cool blue moonlight with one warm desk lamp accent. Eye-level camera, 35mm equivalent, horizon at mid height, gentle bloom, low contrast, no black outlines. Bottom quarter is clean floor. Empty room, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "room_doubao",
+      "raw": "room-doubao.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy romantic mood. A warm cozy small bedroom at sunset: string fairy lights along the wall, a photo wall of blank polaroid photos, a small round table with two mugs of milk tea, a red scarf hanging on a hook by the door, plush toys, a window with orange sunset light, orange and pink tones. Eye-level camera, 35mm equivalent, horizon at mid height, soft light from the upper left, warm light with cool purple shadows, gentle bloom, low contrast, no black outlines. Bottom quarter is clean floor. Empty room, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    },
+    {
+      "id": "room_grok",
+      "raw": "room-grok.png",
+      "prompt": "Japanese visual novel background art, anime style, soft painterly digital illustration, dreamy mood. A dark streaming room at night lit by dark red neon: a glowing X-shaped neon sign on the wall, a studio microphone on a stand, a ring light, a gaming chair, a small fridge with cans of tomato juice, moody crimson and black tones with purple accents, a window with night city lights. Eye-level camera, 35mm equivalent, horizon at mid height, gentle bloom, low contrast, no black outlines. Bottom quarter is clean floor. Empty room, no people, no characters, no text, no letters, no logo, no watermark, no UI."
+    }
+  ]
+}

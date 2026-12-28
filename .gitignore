@@ -1,0 +1,24 @@
+# 依赖（npm install 可重建）
+node_modules/
+
+# 运行 / 调试临时件（根目录日志忽略；_交接/证据/*.log 是验证证据，要入库）
+/*.log
+.tmp*
+_tmp*
+*.tmp
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 发布版构建产物（可重建，不入库）
+dist/
+
+# 发布应用标记（宿主生成，不入库）
+.wbapp_*.genie
+
+# 场景底图原始生成图（可由 tools/prep-scenes.py 重新处理；成品 assets/scenes/*.webp 入库）
+assets/scenes/raw/
+assets/scenes/_sheet_*.jpg

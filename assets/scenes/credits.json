@@ -1,0 +1,141 @@
+{
+  "note": "场景背景为 AI 生成（ImageGen），由本项目统一风格锚点后处理为 1600x900 WebP；角色立绘见 assets/chars/credits.json",
+  "scenes": [
+    {
+      "id": "apartment",
+      "file": "assets/scenes/apartment.webp",
+      "source_raw": "assets/scenes/raw/客厅黄昏.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 82232,
+      "sha256": "fe44df377664da3c47863604822ef34985a63d2f42a36905d6c2517667c860da"
+    },
+    {
+      "id": "apartment_night",
+      "file": "assets/scenes/apartment_night.webp",
+      "source_raw": "assets/scenes/raw/living-night.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 54292,
+      "sha256": "414038fa7eb79561220f77bda4d00bd7845f0d05da010c8b441058fa2ea2292f"
+    },
+    {
+      "id": "title",
+      "file": "assets/scenes/title.webp",
+      "source_raw": "assets/scenes/raw/title-night.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 97106,
+      "sha256": "3439023cdcd6b5891246aa8267933b7eca7f3d7fb33c8baf3488af77630d7b15"
+    },
+    {
+      "id": "street",
+      "file": "assets/scenes/street.webp",
+      "source_raw": "assets/scenes/raw/street-evening.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 145160,
+      "sha256": "c6adaf6c30ff32b2c2e3c92cd158f7dc44634014f6cb16b0cebc6eaa4bcb1f2c"
+    },
+    {
+      "id": "rooftop",
+      "file": "assets/scenes/rooftop.webp",
+      "source_raw": "assets/scenes/raw/rooftop-night.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 120324,
+      "sha256": "9471abc33ddd0d2161657dbb0f9ccfc99fadc5b88a33a20497a49fbd506babd3"
+    },
+    {
+      "id": "library",
+      "file": "assets/scenes/library.webp",
+      "source_raw": "assets/scenes/raw/library-moon.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 165944,
+      "sha256": "77e486f32b28a044bae0f7dd3c12903dd915097418279154714351ec372f34b4"
+    },
+    {
+      "id": "studio",
+      "file": "assets/scenes/studio.webp",
+      "source_raw": "assets/scenes/raw/studio-radio.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 95334,
+      "sha256": "4e818161bcef5fe6dbd56af09d4da43abde386fb0877e941c665d3430769c023"
+    },
+    {
+      "id": "server",
+      "file": "assets/scenes/server.webp",
+      "source_raw": "assets/scenes/raw/server-409.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 111386,
+      "sha256": "8452fed485682dd0e543073fca87e728b6f1dfc0fb3314ad7bf2700513f4674b"
+    },
+    {
+      "id": "sakura",
+      "file": "assets/scenes/sakura.webp",
+      "source_raw": "assets/scenes/raw/sakura-avenue.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 264364,
+      "sha256": "1ae1e99050adafc0ad3764d98d6a224f68d387c17b581308a4da31701b1a75d8"
+    },
+    {
+      "id": "building",
+      "file": "assets/scenes/building.webp",
+      "source_raw": "D:/小游戏项目/心跳token/docs/art/building-ref.jpg",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 22302,
+      "sha256": "c062d93255696560ebdcf0a1c622a230f69f3efc056d14f1b344e25bfbef27f5"
+    },
+    {
+      "id": "room_claude",
+      "file": "assets/scenes/room_claude.webp",
+      "source_raw": "assets/scenes/raw/room-claude.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 89022,
+      "sha256": "bae835c847bce41f469b32b4873893ba3047c2bf3287cfef02419724217ccc67"
+    },
+    {
+      "id": "room_deepseek",
+      "file": "assets/scenes/room_deepseek.webp",
+      "source_raw": "assets/scenes/raw/room-deepseek.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 87678,
+      "sha256": "6eddcdd00a9fa772a40eded4833a02f7d20f02f7ec26819a843f596eacc98399"
+    },
+    {
+      "id": "room_chatgpt",
+      "file": "assets/scenes/room_chatgpt.webp",
+      "source_raw": "assets/scenes/raw/room-chatgpt.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 122660,
+      "sha256": "798982519d095621a7f0b36849c1d4408118a7f28715ab377f1ac6175fb42185"
+    },
+    {
+      "id": "room_qwen",
+      "file": "assets/scenes/room_qwen.webp",
+      "source_raw": "assets/scenes/raw/room-qwen.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 107118,
+      "sha256": "5680074e697a7ca765caad6dc0c8183fc85036db03de565de216cf668f5b2363"
+    },
+    {
+      "id": "room_kimi",
+      "file": "assets/scenes/room_kimi.webp",
+      "source_raw": "assets/scenes/raw/room-kimi.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 101006,
+      "sha256": "26054299286aaf6d2849cc99f41e3f70c833348b4c4fea3c86a748754bdae60d"
+    },
+    {
+      "id": "room_doubao",
+      "file": "assets/scenes/room_doubao.webp",
+      "source_raw": "assets/scenes/raw/room-doubao.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 92672,
+      "sha256": "dc275844345c5ba3a8826b1ab4c54bfaa0550f089bd8f29c805e53cb47869c59"
+    },
+    {
+      "id": "room_grok",
+      "file": "assets/scenes/room_grok.webp",
+      "source_raw": "assets/scenes/raw/room-grok.png",
+      "generator": "AI image generation (ImageGen)",
+      "bytes": 51110,
+      "sha256": "763f3bbeb3993337291b3cc8202f432b0423d199b9a9915ecae8b1d1fedfe235"
+    }
+  ]
+}
