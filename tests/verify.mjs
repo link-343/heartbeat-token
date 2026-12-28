@@ -34,6 +34,7 @@ for (const credit of ['ZipZipPipe', '上善无形', 'sus66618', 'CC BY-NC-SA 4.0
 /* v3.35：署名与版权口径（CAIKE1337） */
 for (const credit of ['CAIKE1337', 'Developed by CAIKE1337', '由 CAIKE1337 独立制作', '开源免费游戏', '代码 MIT 许可']) assert(html.includes(credit), '缺少制作 / 开源署名：' + credit);
 for (const bad of ['All rights reserved.', '未登记（计划后补）', '软著']) assert(!html.includes(bad), '不应再出现软著 / 保留所有权利文案：' + bad);
+for (const bad of ['AI素材证据/', 'docs/ai-persona-research.md', 'docs/art/building-ref.jpg', '项目证据库']) assert(!htmlText.includes(bad), '不应再引用已删除的仓库外资料：' + bad);
 /* v3.36.1：「第 0 号常驻进程」只作 Gemini 的隐藏称号（档案 / 真心话 / 音乐盒 / 结局标题）；隐藏终章正文称呼玩家用「用户」 */
 for (const t of ['欢迎，用户。我是 Gemini', '那么，用户。最后确认一次', '409 号室 · 公寓管理员 · 第 0 号常驻进程']) assert(html.includes(t), '缺少 v3.36.1 第 0 号称谓修正：' + t);
 for (const bad of ['欢迎，第 0 号常驻进程', '那么，第 0 号常驻进程']) assert(!htmlText.includes(bad), '仍残留把「第 0 号常驻进程」当作玩家称呼的旧文案：' + bad);

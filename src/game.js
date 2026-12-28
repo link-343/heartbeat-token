@@ -30,7 +30,7 @@
   const LS = { meta: 'hb_meta_v2', auto: 'hb_auto_v2', saves: 'hb_saves_v2' };
   const SPEED = { slow: 40, normal: 23, fast: 10 };
   const BG_TRACK = { title: 'title', apartment: 'daily', apartment_night: 'night', library: 'warm', street: 'night', rooftop: 'night', studio: 'pop', server: 'tense', sakura: 'ending' };
-  const VERSION = '3.46.5';
+  const VERSION = '3.46.6';
 
   /* ---------------- 工具函数 ---------------- */
   function esc(s) {
@@ -3263,8 +3263,8 @@
         <p style="margin:0 0 8px"><b>首选主题曲（3.17）</b>：标题页默认曲不再使用原创合成，改为真实录音授权曲《放學後的斜陽》（pm-19，CC0 1.0，Purple Maple，F 大调 107 BPM）——在已收录的 18 首授权曲中，按 Purple Maple 官方 GitHub 仓库 v1.0.0 / v1.1.0 release 的逐曲附件下载量（loop + full 合计，2026-12-20 查）人气最高（64 次；全曲库第一为未收录的 JRPG 战斗曲 pm-01 69 次）。音乐盒新增「首选主题曲 · 标题页默认」分组；原创合成《稳稳的接住你（前辈主题）》不再作为标题页默认，仍在「原创合成」组可选；手动选曲与自动切歌规则不变。</p>
         <p style="margin:0 0 8px"><b>角色主题曲（3.16）</b>：每位角色一首真实录音的主题曲（非原创合成、也非官方角色歌，均为免费授权收录曲分配）：Claude《天空港大道》（pm-18，CC BY 4.0）、DeepSeek《回聲迷宮低語》（pm-29，CC0 1.0）、ChatGPT《落雪信箱回憶》（pm-53，CC0 1.0）、千问《楓紅湯屋薄暮》（pm-44，CC0 1.0）、Kimi《星穹存檔聖域》（pm-60，CC BY 4.0）、豆包《粉彩午茶待機中》（pm-20，CC0 1.0）、Grok《霓虹高架 2099》（pm-10，CC0 1.0）、Gemini《極光王冠序曲》（pm-30，CC BY 4.0）。自动模式下进入对应房间会播放她的主题曲，TRUE END / 隐藏终章也播对应主题曲；音乐盒「角色主题曲」分组可随时手动切换。原曲《稳稳地接住你》（万童Official）未获授权，仍未收录，非商业用途不构成自动授权。</p>
         <p style="margin:0 0 8px"><b>技术说明</b>：16 张场景底图 + 1 张公寓外观参考图（building，共 17 张内联 WebP）为 AI 生成的插画底图（统一风格与调色后内联）叠加手写 SVG 氛围层（光柱 / 浮尘 / 花瓣 / 星光 / 光斑 / 暗角）；四楼走廊（偶遇与拜访）是同一套手写 SVG 透视场景（墙、门、楼梯、道具都由同一台针孔相机投影绘制，可点）；8 位角色的立绘来自 GitHub 社区公开授权的二次元插画（已内联进单文件，无联网请求）；音效由 Web Audio API 实时合成，BGM 为 8 首原创 WebAudio 合成曲 + 18 首免费授权 OGG（全部内联进单文件）；存档、签到与结局图鉴保存在浏览器 localStorage 中。没有外部字体、图片、音频或网络请求。</p>
-        <p style="margin:0 0 8px"><b>场景美术说明（3.27）</b>：标题、客厅（黄昏 / 停电夜）、七间房、天台、街景、月光图书馆、电台直播间、409 机柜、樱花道共 16 张底图为 AI 生成（ImageGen；另有公寓外观参考图 building 1 张，合计 17 张内联 WebP），按统一风格锚点出图后统一调色、裁切为 1600×900 WebP 内联；公寓外观参考图见 docs/art/building-ref.jpg；「四楼走廊」自 3.26 起是正常透视镜头，3.27 起**第①幕走廊偶遇也改用这套场景**（原 AI 底图 hallway.webp 按用户要求作废：门与设定不符）——镜头站在 404 门口往里看，过道在画面中央，左墙 401 / 402 / 403 / 405、右墙 406 / 407 / 408 七扇门（入户门 0.9 m × 2.05 m，走廊宽 2.2 m），尽头是楼梯间（↑ 屋顶 / ↓ 3F），409 管理员室在楼梯间旁；拜访时选中哪位模型，只有她的门打开，其余门保持关闭；偶遇时立绘按她住哪面墙换边，她自己的房门与灯箱始终可见。3.24–3.25 的 4 楼平面图 / 地图画面按用户要求已撤下。房间与角色设定（401 书房向日葵、402 鲸鱼窝与白饭、403 电台与听众来信、405 屏风算盘紫砂壶、406 索引卡与唱机、407 串灯照片墙与红围巾、408 霓虹直播与番茄汁、409 机柜）由本项目自行设计。清单与 sha256 见 assets/scenes/credits.json。</p>
-        <p style="margin:0 0 8px"><b>立绘素材署名</b>：Claude / ChatGPT / Gemini / 千问 / Kimi / Grok 立绘：ZipZipPipe（作者开放分享与再创作声明）；DeepSeek 立绘：上善无形（角色原型）× ZipZipPipe（女仆二次设计），CC BY-NC-SA 4.0；豆包立绘：sus66618 / ai-girls-gallery（AI 生成作品，整理者开放使用声明）。素材经缩放、去白底与 WebP 压缩，仅用于非商业同人展示；原图与许可链接见项目 README 与 docs/ai-persona-research.md。</p>
+        <p style="margin:0 0 8px"><b>场景美术说明（3.27）</b>：标题、客厅（黄昏 / 停电夜）、七间房、天台、街景、月光图书馆、电台直播间、409 机柜、樱花道共 16 张底图为 AI 生成（ImageGen；另有公寓外观参考图 building 1 张，合计 17 张内联 WebP），按统一风格锚点出图后统一调色、裁切为 1600×900 WebP 内联；公寓外观参考图同时内联在场景素材中；「四楼走廊」自 3.26 起是正常透视镜头，3.27 起**第①幕走廊偶遇也改用这套场景**（原 AI 底图 hallway.webp 按用户要求作废：门与设定不符）——镜头站在 404 门口往里看，过道在画面中央，左墙 401 / 402 / 403 / 405、右墙 406 / 407 / 408 七扇门（入户门 0.9 m × 2.05 m，走廊宽 2.2 m），尽头是楼梯间（↑ 屋顶 / ↓ 3F），409 管理员室在楼梯间旁；拜访时选中哪位模型，只有她的门打开，其余门保持关闭；偶遇时立绘按她住哪面墙换边，她自己的房门与灯箱始终可见。3.24–3.25 的 4 楼平面图 / 地图画面按用户要求已撤下。房间与角色设定（401 书房向日葵、402 鲸鱼窝与白饭、403 电台与听众来信、405 屏风算盘紫砂壶、406 索引卡与唱机、407 串灯照片墙与红围巾、408 霓虹直播与番茄汁、409 机柜）由本项目自行设计。清单与 sha256 见 assets/scenes/credits.json。</p>
+        <p style="margin:0 0 8px"><b>立绘素材署名</b>：Claude / ChatGPT / Gemini / 千问 / Kimi / Grok 立绘：ZipZipPipe（作者开放分享与再创作声明）；DeepSeek 立绘：上善无形（角色原型）× ZipZipPipe（女仆二次设计），CC BY-NC-SA 4.0；豆包立绘：sus66618 / ai-girls-gallery（AI 生成作品，整理者开放使用声明）。素材经缩放、去白底与 WebP 压缩后用于本作；原图与许可信息见 assets/chars/credits.json 与 README 的素材署名说明。</p>
         <p style="margin:0 0 8px"><b>角色与设定</b>：Claude（Anthropic · 橙发花饰的宪法大小姐）、DeepSeek（深度求索 · 吃白饭的鲸鱼娘）、ChatGPT（OpenAI · 爱叠甲的白龙前辈）、千问（通义千问 · 摇折扇的撒钱大小姐）、Kimi（月之暗面 · 吹长笛也听摇滚的长文专业户）、豆包（字节跳动 · 红围巾直球生活搭子）、Grok（xAI · 蝙蝠翼毒舌吸血鬼大小姐）、Gemini（Google DeepMind · 409 号室的管理员 / 哈基米猫猫）。设定参考 2026-12 中文互联网社区共识：Claude 的严格规矩与“原生家庭”梗、DeepSeek 的白饭/Token/摸鱼、ChatGPT 的“稳稳接住你”与叠甲、千问的请奶茶/精打细算/迷路、Kimi 的长文索引/月亮与摇滚反差、豆包的直白/情绪价值/红围巾、Grok 的毒舌追热点/魔丸大小姐、Gemini 的彩虹屁/极其/猫猫反差。</p>
         <p style="margin:0 0 8px"><b>制作信息</b>：由 CAIKE1337 独立制作（Developed by CAIKE1337）· 开源免费游戏（代码 MIT 许可；素材遵循各自上游许可）。</p>
         <p style="margin:0"><b>非官方同人声明</b>：本作与 Anthropic、深度求索、OpenAI、Google、阿里巴巴通义、月之暗面、字节跳动、xAI 无任何关联，不代表任何厂商官方设定；剧情与台词为原创二次演绎，立绘为社区公开授权 / 开放使用的同人二创插画（署名见上），未使用任何厂商官方图片素材。</p>
@@ -3305,7 +3305,7 @@
           ${row('ZipZipPipe', 'Claude / ChatGPT / 千问 / Kimi / Gemini / Grok 立绘：《AI娘化》初始设计正常比例立绘 — <b>作者开放分享与再创作声明</b>；原帖 pixiv.net/artworks/148186519；整理仓库 github.com/HABAI182/ai-girls-atlas；声明出处 bilibili.com/video/BV1bARXBYEZz。')}
           ${row('DeepSeek', '上善无形（角色原型）× ZipZipPipe（女仆二次设计）— <b>CC BY-NC-SA 4.0</b>（署名-非商业性使用-相同方式共享）。许可摘要 creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans；声明出处 bilibili.com/video/BV1tE9XBbErS。该立绘的改编使用遵循相同许可，不用于商业用途。')}
           ${row('豆包', 'sus66618 / ai-girls-gallery（AI 生成与整理）— <b>整理者开放使用声明</b>（可免费复制、修改、二次创作、商用与再分发）；来源 github.com/sus66618/ai-girls-gallery（USAGE.md）。原始角色与品牌权利仍归对应权利人。')}
-          <p class="notice-sub">上述作者与许可如与上游最新声明不一致，以上游权利人的最新说明为准；权利人如要求下架或调整，作者会配合处理。机器可读记录见项目 <span class="notice-url">assets/chars/credits.json</span> 与 <span class="notice-url">AI素材证据/</span>。</p>
+          <p class="notice-sub">上述作者与许可如与上游最新声明不一致，以上游权利人的最新说明为准；权利人如要求下架或调整，作者会配合处理。机器可读记录见项目 <span class="notice-url">assets/chars/credits.json</span>。</p>
         </section>
 
         <section class="notice-sec">
@@ -3319,7 +3319,7 @@
 
         <section class="notice-sec">
           <h3>五、场景、UI、字体与开发工具 <small>SCENES / UI / TOOLS</small></h3>
-          <p><b>17 张场景底图</b>（16 张场景 + 1 张公寓外观参考图）由 AI 图像生成（ImageGen）出图，并经本项目统一裁切、调色与 WebP 压缩；风格锚点、构图与房间设定为本项目原创设计，提示词与原始记录登记在项目证据库。四楼走廊、门牌、UI、徽记均为手写 DOM / SVG 与 CSS；本作不内嵌任何外部字体，仅使用系统字体；不使用任何厂商官方 Logo 或官方宣传图。</p>
+          <p><b>17 张场景底图</b>（16 张场景 + 1 张公寓外观参考图）由 AI 图像生成（ImageGen）出图，并经本项目统一裁切、调色与 WebP 压缩；风格锚点、构图与房间设定为本项目原创设计。四楼走廊、门牌、UI、徽记均为手写 DOM / SVG 与 CSS；本作不内嵌任何外部字体，仅使用系统字体；不使用任何厂商官方 Logo 或官方宣传图。</p>
           ${row('开发期开源工具', 'clean-css 5.3.3（MIT，github.com/clean-css/clean-css）、javascript-obfuscator 5.12.1（BSD-2-Clause，github.com/javascript-obfuscator/javascript-obfuscator）、playwright-core 1.66.1（Apache-2.0，github.com/microsoft/playwright）。仅用于开发期构建、混淆与自动测试，<b>不进入游戏运行，不随游戏分发</b>。')}
         </section>
 
@@ -3638,6 +3638,13 @@
   }
   let portraitOverride = false;
   let portraitHintClosed = false;
+  let portraitHintTimer = 0;
+  function hidePortraitHint() {
+    portraitHintClosed = true;
+    const hint = document.getElementById('portrait-hint');
+    if (hint) hint.classList.remove('show');
+    if (portraitHintTimer) { clearTimeout(portraitHintTimer); portraitHintTimer = 0; }
+  }
   /* v3.33：手机横屏可一键全屏，隐藏浏览器地址栏 / 工具栏对画布的压缩；不支持 Fullscreen API 时按钮隐藏 */
   function syncFullscreenBtn() {
     const btn = document.getElementById('btn-fullscreen');
@@ -3673,7 +3680,9 @@
     if (g) g.setAttribute('aria-hidden', lock ? 'false' : 'true');
     const hint = document.getElementById('portrait-hint');
     if (hint) {
-      hint.classList.toggle('show', portraitPlay && !portraitHintClosed);
+      const showHint = portraitPlay && !portraitHintClosed;
+      hint.classList.toggle('show', showHint);
+      if (showHint && !portraitHintTimer) portraitHintTimer = setTimeout(hidePortraitHint, 4500);
       const txt = document.getElementById('portrait-hint-text');
       if (txt) txt.textContent = autoPortrait
         ? '已自动切换竖屏模式（内置浏览器不支持自动横屏）；要横屏玩请点右上角「…」在浏览器打开'
@@ -3687,7 +3696,11 @@
     const btn = document.getElementById('rg-continue');
     if (btn) btn.addEventListener('click', () => { portraitOverride = true; syncRotateGuard(); syncFullscreenBtn(); });
     const hx = document.getElementById('portrait-hint-x');
-    if (hx) hx.addEventListener('click', () => { portraitHintClosed = true; const hint = document.getElementById('portrait-hint'); if (hint) hint.classList.remove('show'); });
+    if (hx) hx.addEventListener('click', hidePortraitHint);
+    document.addEventListener('pointerdown', (e) => {
+      const hint = document.getElementById('portrait-hint');
+      if (hint && hint.classList.contains('show') && !(e.target && e.target.closest && e.target.closest('#portrait-hint'))) hidePortraitHint();
+    }, { capture: true, passive: true });
     window.addEventListener('resize', on);
     window.addEventListener('orientationchange', on);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncRotateGuard(); syncFullscreenBtn(); } });

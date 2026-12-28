@@ -3,7 +3,7 @@
    素材：ZipZipPipe（Claude / ChatGPT / Gemini / 千问 / Kimi / Grok）、
          上善无形 × ZipZipPipe（DeepSeek，CC BY-NC-SA 4.0）、
          sus66618 / ai-girls-gallery（豆包，AI 生成）
-   署名、许可与改动说明见 README 与 docs/ai-persona-research.md
+   署名、许可与改动说明见 assets/chars/credits.json 与 README
    ============================================================ */
 (function () {
   const ART = window.HBArt || {};
