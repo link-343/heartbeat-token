@@ -49,7 +49,7 @@
     { id: 'pm-24', name: '蒼穹星墜的約定', sub: 'A 大调 · 90 BPM · 42.8 秒循环', license: 'CC-BY',  tag: 'CC BY 4.0' },
     { id: 'pm-51', name: '緞帶洋裝搖擺樂', sub: 'F 大调 · 125 BPM · 46.1 秒循环', license: 'CC-BY', tag: 'CC BY 4.0' },
     { id: 'pm-54', name: '緋紅花瓣終章',   sub: 'G 大调 · 90 BPM · 64.2 秒循环', license: 'CC-BY',  tag: 'CC BY 4.0' },
-    /* v3.16 新增：角色主题曲（下载自同一 Purple Maple 曲库，loop OGG 原样内联） */
+    /* v3.16 新增：角色主题曲（下载自同一 Purple Maple 曲库，loop OGG 内联；v3.46.7 起以 Vorbis q4 转码减小体积） */
     { id: 'pm-18', name: '天空港大道',     sub: 'Claude 主题曲 · C 大调 · 120 BPM · 48.1 秒循环', license: 'CC-BY', tag: 'CC BY 4.0', chara: 'claude' },
     { id: 'pm-29', name: '回聲迷宮低語',   sub: 'DeepSeek 主题曲 · F# 小调 · 90 BPM · 64.2 秒循环', license: 'CC0', tag: 'CC0 1.0', chara: 'deepseek' },
     { id: 'pm-44', name: '楓紅湯屋薄暮',   sub: '千问 主题曲 · C 大调 · 91 BPM · 42.2 秒循环', license: 'CC0', tag: 'CC0 1.0', chara: 'qwen' },

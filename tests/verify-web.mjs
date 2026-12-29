@@ -130,8 +130,8 @@ ok('音乐盒：27 选项 / 四组 / 手动选 pm-53 持久化 / 刷新后保留
 /* 帮助页（版本与 3.17 首选主题曲段） */
 await page.evaluate(() => document.querySelector('[data-title="help"]').click()); await page.waitForTimeout(260);
 const help = await page.evaluate(() => (document.querySelector('#modal-content').textContent || '').replace(/\s+/g, ' '));
-assert(help.includes('心跳 Token v3.46.6') && help.includes('首选主题曲（3.17）') && help.includes('BGM 与版权说明（3.12）') && help.includes('万童Official'), '混淆版帮助页文案缺失：' + help.slice(0, 160));
-ok('帮助页：版本 v3.46.6 / BGM 版权段 / 首选主题曲（3.17）段正常显示');
+assert(help.includes('心跳 Token v3.46.7') && help.includes('首选主题曲（3.17）') && help.includes('BGM 与版权说明（3.12）') && help.includes('万童Official'), '混淆版帮助页文案缺失：' + help.slice(0, 160));
+ok('帮助页：版本 v3.46.7 / BGM 版权段 / 首选主题曲（3.17）段正常显示');
 await ctx.close();
 
 /* ---------- 3. 手机横屏优先（v3.32：竖屏旋屏守卫；旋转到横屏后标题可点无溢出） ---------- */

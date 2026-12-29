@@ -1,6 +1,6 @@
 {
   "name": "heartbeat-token",
-  "version": "3.46.6",
+  "version": "3.46.7",
   "private": true,
   "description": "《心跳 Token ～AI 少女不想只做工具～》— 开源免费的 AI 模型拟人日系对话恋爱小游戏。8 位少女邻居、7 条路线 + 隐藏终章、22 个结局、32 幕鉴赏、26 首 BGM；离线单文件，电脑 / 手机 / 平板均可游玩。",
   "scripts": {

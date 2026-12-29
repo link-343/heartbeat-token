@@ -54,7 +54,9 @@ if (fs.existsSync(bgmDir)) {
   if (Object.keys(bgmMap).length !== listed || files.length !== listed) throw new Error('assets/bgm OGG 数量（' + Object.keys(bgmMap).length + '）与 credits.json（' + listed + '）不一致');
 }
 if (Object.keys(bgmMap).length !== 18) throw new Error('assets/bgm 应有 18 首 OGG，实际 ' + Object.keys(bgmMap).length);
-const bgmJs = 'window.HBBgm=' + JSON.stringify(bgmMap) + ';';
+const bgmIds = Object.keys(bgmMap);
+const bgmJs = 'window.HBBgm={};' + JSON.stringify(bgmIds) + '.forEach(function(id){Object.defineProperty(window.HBBgm,id,{enumerable:true,get:function(){var t=document.getElementById("bgm-"+id);if(!t)return undefined;return t.content?t.content.textContent:t.textContent;}});});';
+const bgmData = bgmIds.map(id => '<template id="bgm-' + id + '" data-bgm="' + id + '">' + bgmMap[id] + '</template>').join('\n');
 
 let html = read('template.html');
 const map = {
@@ -63,6 +65,7 @@ const map = {
   '/*__ART__*/': artJs,
   '/*__SCENES__*/': sceneJs,
   '/*__BGM__*/': bgmJs,
+  '<!--__BGM_DATA__-->': bgmData,
   '/*__MUSIC__*/': read('music.js'),
   '/*__ROOMS__*/': read('rooms.js'),
   '/*__FLOORPLAN__*/': read('floorplan.js'),

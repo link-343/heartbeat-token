@@ -30,7 +30,7 @@
   const LS = { meta: 'hb_meta_v2', auto: 'hb_auto_v2', saves: 'hb_saves_v2' };
   const SPEED = { slow: 40, normal: 23, fast: 10 };
   const BG_TRACK = { title: 'title', apartment: 'daily', apartment_night: 'night', library: 'warm', street: 'night', rooftop: 'night', studio: 'pop', server: 'tense', sakura: 'ending' };
-  const VERSION = '3.46.6';
+  const VERSION = '3.46.7';
 
   /* ---------------- 工具函数 ---------------- */
   function esc(s) {
@@ -400,7 +400,8 @@
         cbs.forEach(f => { try { f(buf); } catch (e) {} });
       };
       try {
-        const uri = (window.HBBgm || {})[id];
+        let uri = (window.HBBgm || {})[id];
+        if (!uri) { const el = document.getElementById('bgm-' + id); if (el) uri = (el.content ? el.content.textContent : el.textContent || '').trim(); }
         if (!uri) { finish(null); return; }
         const b64 = uri.slice(uri.indexOf(',') + 1);
         const bin = atob(b64), u8 = new Uint8Array(bin.length);
@@ -3259,7 +3260,7 @@
         <p style="margin:0 0 8px"><b>404 主控室与主控灯箱（3.7）</b>：Agent 公寓 4 楼其实是一套本地多 Agent 运行时——九间房一人一间：你住 404（4 楼 4 号），七位模型住 401–403 与 405–408，Gemini 住楼梯间旁的 409（管理员室，隐藏终章解锁）——八位少女邻居加你，正好九位住户；七扇门是七位模型的房间（子 Agent 的工位），线上宿舍聊天群「4 楼住户群（9）」是群聊调度层，而 404 主控室就是你自己的房间。玄关的主控灯箱挂谁的 logo，谁就是这套公寓的主控模型（Orchestrator）：<b>Agent 本楼</b>（默认）= 整栋公寓本身就是一个 Agent，楼管 Agent 自动调度；<b>任一模型</b> = 你的房间登记为她的主控间（Claude 主控间 / 鲸鱼主控间 / 前辈主控间 / 一问千金主控间 / 月光主控间 / 热奶茶主控间 / 魔丸主控间），每天第一次拜访她好感额外 +1 ♥；<b>人类主控</b> = 手动挡（Human-in-the-loop），没有拜访加成；<b>Gemini</b> 猫猫主控间要通关隐藏终章后解锁。换灯箱免费、随时生效：入口在 Hub 标题下「主控：… 换灯箱 ▸」、走廊顶部「主控室」、菜单「404 主控室」；主控室里有「今日主控日志」（按当天事件、红利与余额给出调度建议）与 10 张灯箱卡。主控只是调度权登记：不改 Token 价目、不改 22 结局阈值，也不等于攻略路线。</p>
         <p style="margin:0 0 8px"><b>热梗与模型习惯</b>：群聊与房间台词埋了 2026-12 中文 AI 圈的热梗与使用习惯——DeepSeek「已深度思考（用时 9 秒）」「服务器繁忙」、豆包「好的呢亲～」、ChatGPT「先说结论 / 稳稳接住你」、千问「千问帮我 → 好呀好呀」、Kimi「文件还没读完」、Grok「本条不是节目效果」、Gemini「哈基米 / 极其 / 北美豆包」、Claude「先叠边界」；房间账单会显示该模型的习惯状态。</p>
         <p style="margin:0 0 8px"><b>BGM 与版权说明（3.12）</b>：原创合成曲《稳稳的接住你（前辈主题）》（track steady）是本作原创的浏览器实时合成曲（Web Audio，无外部音频文件）——灵感来自「稳稳接住你」这一 AI 梗与前辈角色主题，<b>原创合成，非原曲；不是原曲的录音、歌词或旋律</b>。3.16 起 ChatGPT 角色主题曲已改为授权收录曲《落雪信箱回憶》（pm-53），3.17 起标题页默认曲改为授权收录曲《放學後的斜陽》（pm-19）；《稳稳的接住你（前辈主题）》保留在音乐盒「原创合成」组可选。原曲《稳稳地接住你》（B 站 BV15uRbBGE44）由 万童Official 创作（词作：万童Official、Claude；曲作及演唱：Suno AI），版权归原作者所有：作者仅公开开放「非人类」非商用翻唱 / 二创，未授权直接使用原曲录音作为游戏 BGM，B 站视频标注禁止转载，GitHub 也没有官方音频仓库。若想使用原曲，请先联系作者取得授权。</p>
-        <p style="margin:0 0 8px"><b>音乐盒 · 手动选曲（3.15）</b>：在「设置 → 手动选曲 · 音乐盒」或暂停菜单「音乐盒 · 手动选曲」可以切换 <b>自动（跟随场景）</b> 或手动指定曲目，共 <b>26 首</b>：8 首原创 WebAudio 实时合成曲（标题 / 日常 / 暖场 / 夜间 / 直播 / 紧张 / 结局 / 原创演绎《稳稳的接住你（前辈主题）》）+ 18 首免费授权收录曲（其中 1 首首选主题曲、8 首分配为角色主题曲）（Purple Maple / AI王紫楓：CC0 1.0 十一首免署名、CC BY 4.0 七首需署名「Music by AI王紫楓 (Purple Maple) — bgm.ai-purplemaple.com (CC BY 4.0)」，来源 bgm.ai-purplemaple.com / github.com/tbpfs/purplemaple-bgm）。18 首无缝循环 OGG 原样内联进单文件（约 21.7 MB），仍完全离线；手动选曲会保存在本机，换章节 / 场景不打断，切回「自动」恢复场景切歌。</p>
+        <p style="margin:0 0 8px"><b>音乐盒 · 手动选曲（3.15）</b>：在「设置 → 手动选曲 · 音乐盒」或暂停菜单「音乐盒 · 手动选曲」可以切换 <b>自动（跟随场景）</b> 或手动指定曲目，共 <b>26 首</b>：8 首原创 WebAudio 实时合成曲（标题 / 日常 / 暖场 / 夜间 / 直播 / 紧张 / 结局 / 原创演绎《稳稳的接住你（前辈主题）》）+ 18 首免费授权收录曲（其中 1 首首选主题曲、8 首分配为角色主题曲）（Purple Maple / AI王紫楓：CC0 1.0 十一首免署名、CC BY 4.0 七首需署名「Music by AI王紫楓 (Purple Maple) — bgm.ai-purplemaple.com (CC BY 4.0)」，来源 bgm.ai-purplemaple.com / github.com/tbpfs/purplemaple-bgm）。18 首无缝循环 OGG（Vorbis q4，约 12.6 MB）内联进单文件，仍完全离线；手动选曲会保存在本机，换章节 / 场景不打断，切回「自动」恢复场景切歌。</p>
         <p style="margin:0 0 8px"><b>首选主题曲（3.17）</b>：标题页默认曲不再使用原创合成，改为真实录音授权曲《放學後的斜陽》（pm-19，CC0 1.0，Purple Maple，F 大调 107 BPM）——在已收录的 18 首授权曲中，按 Purple Maple 官方 GitHub 仓库 v1.0.0 / v1.1.0 release 的逐曲附件下载量（loop + full 合计，2026-12-20 查）人气最高（64 次；全曲库第一为未收录的 JRPG 战斗曲 pm-01 69 次）。音乐盒新增「首选主题曲 · 标题页默认」分组；原创合成《稳稳的接住你（前辈主题）》不再作为标题页默认，仍在「原创合成」组可选；手动选曲与自动切歌规则不变。</p>
         <p style="margin:0 0 8px"><b>角色主题曲（3.16）</b>：每位角色一首真实录音的主题曲（非原创合成、也非官方角色歌，均为免费授权收录曲分配）：Claude《天空港大道》（pm-18，CC BY 4.0）、DeepSeek《回聲迷宮低語》（pm-29，CC0 1.0）、ChatGPT《落雪信箱回憶》（pm-53，CC0 1.0）、千问《楓紅湯屋薄暮》（pm-44，CC0 1.0）、Kimi《星穹存檔聖域》（pm-60，CC BY 4.0）、豆包《粉彩午茶待機中》（pm-20，CC0 1.0）、Grok《霓虹高架 2099》（pm-10，CC0 1.0）、Gemini《極光王冠序曲》（pm-30，CC BY 4.0）。自动模式下进入对应房间会播放她的主题曲，TRUE END / 隐藏终章也播对应主题曲；音乐盒「角色主题曲」分组可随时手动切换。原曲《稳稳地接住你》（万童Official）未获授权，仍未收录，非商业用途不构成自动授权。</p>
         <p style="margin:0 0 8px"><b>技术说明</b>：16 张场景底图 + 1 张公寓外观参考图（building，共 17 张内联 WebP）为 AI 生成的插画底图（统一风格与调色后内联）叠加手写 SVG 氛围层（光柱 / 浮尘 / 花瓣 / 星光 / 光斑 / 暗角）；四楼走廊（偶遇与拜访）是同一套手写 SVG 透视场景（墙、门、楼梯、道具都由同一台针孔相机投影绘制，可点）；8 位角色的立绘来自 GitHub 社区公开授权的二次元插画（已内联进单文件，无联网请求）；音效由 Web Audio API 实时合成，BGM 为 8 首原创 WebAudio 合成曲 + 18 首免费授权 OGG（全部内联进单文件）；存档、签到与结局图鉴保存在浏览器 localStorage 中。没有外部字体、图片、音频或网络请求。</p>
@@ -3310,7 +3311,7 @@
 
         <section class="notice-sec">
           <h3>四、音乐素材来源与许可 <small>MUSIC</small></h3>
-          <p><b>收录 BGM 18 首</b>：Purple Maple / AI王紫楓 免费授权曲库（bgm.ai-purplemaple.com · github.com/tbpfs/purplemaple-bgm，目录版本 1.1.0 · 2026-12-04），loop 版 OGG 音频原样内联，<b>未修改音频</b>。曲库说明：曲目由开源 ACE-Step 1.5（MIT）辅助生成，经 Purple Maple 策划、剪辑、循环与母带处理。</p>
+          <p><b>收录 BGM 18 首</b>：Purple Maple / AI王紫楓 免费授权曲库（bgm.ai-purplemaple.com · github.com/tbpfs/purplemaple-bgm，目录版本 1.1.0 · 2026-12-04），loop 版 OGG 音频以 Vorbis q4 转码内联（保留原始元数据与循环点，原始 192 kbps 文件已备份），非商业使用遵循上游许可。曲库说明：曲目由开源 ACE-Step 1.5（MIT）辅助生成，经 Purple Maple 策划、剪辑、循环与母带处理。</p>
           ${row('CC0 1.0（11 首）', '公有领域 / 免署名（仍致谢）：放學後的斜陽（pm-19）、粉彩午茶待機中（pm-20）、頂樓便當微風（pm-49）、莓果蘇打載入中（pm-50）、教室窗上的雨滴（pm-22）、地平線上的八音盒（pm-23）、夕陽車站的道別（pm-52）、落雪信箱回憶（pm-53）、回聲迷宮低語（pm-29）、楓紅湯屋薄暮（pm-44）、霓虹高架 2099（pm-10）。')}
           ${row('CC BY 4.0（7 首）', '必须署名：貓耳咖啡廳午後（pm-21）、蒼穹星墜的約定（pm-24）、緞帶洋裝搖擺樂（pm-51）、緋紅花瓣終章（pm-54）、天空港大道（pm-18）、星穹存檔聖域（pm-60）、極光王冠序曲（pm-30）。')}
           <div class="notice-credit"><b>CC BY 4.0 署名文本：</b>Music by AI王紫楓 (Purple Maple) — bgm.ai-purplemaple.com (CC BY 4.0)</div>
